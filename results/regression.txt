@@ -1,0 +1,36 @@
+PASS interrupted stream, cancelled job, ignored and incorrect ranges, HTTP errors, byte-exact resume and no second download
+PASS bad digest purged, completed partial verified offline, oversized partial reset and insufficient storage
+PASS unsafe redirects rejected, redirect loop bounded
+PASS simulated SIM metered=true, schedule, pause, resume, verify, no repeat
+PASS simulated Wi-Fi metered=true, schedule, pause, resume, verify, no repeat
+PASS simulated Wi-Fi metered=false, schedule, pause, resume, verify, no repeat
+PASS simulated offline retry, interrupted Wi-Fi resumed over SIM at byte 93331
+PASS simulated in-flight network change, next HTTPS request used new route
+PASS one-phone offline self-check
+PASS real HTTPS pairing, matching fingerprints, Signal proofs and send capability
+PASS locked send received with exact body and unverified status while sender's Signal session absent
+PASS reply to flagged packet, private reply stayed queued until unlock, restored send history once
+PASS reversed roles, two queued locked sends, ignored both, ordinary Signal delivery resumed
+PASS wrong key, 35 byte changes, false authentication claim, malformed data, retry identity, queue bounds and AI isolation
+PASS locked display, exact own sends, isolated guest text, normal reply cover and speaker order using synthetic candidates
+PASS encrypted thread round trip including three flags and reply target, wrong-key and tamper rejection
+PASS damaged outbox disables locked sending without blocking private session
+PASS persistent relay integrity {'integrity': 'ok'}
+Message 20 · selected [5, 10, 14, 15, 16, 17, 18, 19] · explicit reply 0
+Message 21 · selected [] · explicit reply 0
+Message 22 · selected [20, 21] · explicit reply 20
+Message 41 · selected [1] · explicit reply 1
+PASS · 194 bidirectional libsignal packets · two session restorations per peer · 3 explicit replies
+PASS · 18915 selector cases · 194 prompts checked for original-text canary
+PASS · 13 rejected samples · 5 accepted language fixtures · 5 malformed frames rejected
+test_auth_and_tls (__main__.MailboxTest.test_auth_and_tls) ... ok
+test_crash_replay_receipts (__main__.MailboxTest.test_crash_replay_receipts) ... ok
+test_fifo_and_concurrent_retry (__main__.MailboxTest.test_fifo_and_concurrent_retry) ... ok
+test_pairing_cards (__main__.MailboxTest.test_pairing_cards) ... ok
+test_receipt_limit_keeps_retry_safe (__main__.MailboxTest.test_receipt_limit_keeps_retry_safe) ... ok
+test_send_only (__main__.MailboxTest.test_send_only) ... ok
+test_validation (__main__.MailboxTest.test_validation) ... ok
+Ran 7 tests in 1.264s
+OK
+Ran 18 tests in 7.372s
+OK

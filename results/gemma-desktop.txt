@@ -1,0 +1,19 @@
+Verified E4B model SHA-256
+Inference language=3 message=20 seconds=1.62
+GATE language=3 message=20 accepted=true selected=[12, 13, 14, 15, 16, 17, 18, 19]
+Inference language=3 message=21 seconds=1.29
+GATE language=3 message=21 accepted=true selected=[]
+Inference language=3 message=22 seconds=1.55
+GATE language=3 message=22 accepted=true selected=[20, 21]
+Inference language=4 message=20 seconds=1.29
+GATE language=4 message=20 accepted=true selected=[12, 13, 14, 15, 16, 17, 18, 19]
+Inference language=4 message=21 seconds=1.27
+GATE language=4 message=21 accepted=true selected=[]
+Inference language=4 message=22 seconds=1.31
+GATE language=4 message=22 accepted=true selected=[20, 21]
+Inference language=0 message=20 seconds=1.32
+GATE language=0 message=20 accepted=true selected=[12, 13, 14, 15, 16, 17, 18, 19]
+Inference language=0 message=21 seconds=0.84
+GATE language=0 message=21 accepted=true selected=[]
+Inference language=0 message=22 seconds=1.52
+GATE language=0 message=22 accepted=true selected=[20, 21]
