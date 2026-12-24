@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Lantahur is an Android research prototype exploring on-device language models, encrypted messaging and authentication. Download the signed ARM64 pilot and inspect the experiments.">
+<title>Lantahur · Android messaging research</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+<header><span class="emblem" aria-hidden="true"><i></i><i></i></span><b>LANTAHUR</b><a href="https://github.com/AngshulMajumdar/Lantahur-Research">View on GitHub ↗</a></header>
+<section class="hero">
+<div class="label">ANDROID RESEARCH PILOT &nbsp; / &nbsp; 0.5.1</div>
+<h1>Lantahur</h1>
+<p>Can a phone generate a coherent alternative conversation while keeping the original messages behind authentication?</p>
+<div class="nav">
+<a class="download" href="https://github.com/AngshulMajumdar/Lantahur-Research/releases/download/v0.5.1/Lantahur-0.5.1-arm64.apk">Download APK <span aria-hidden="true">↓</span></a>
+<a href="#verify">Verify the download</a>
+</div>
+<div class="spec">110.5 MiB &nbsp; · &nbsp; Android 12+ &nbsp; · &nbsp; ARM64</div>
+</section>
+<aside><strong>Use sample conversations only</strong>
+<p>This experimental build supports one contact and 194 messages. Pairing requires a separate invitation for each device. The protocol has not had an independent security audit.</p></aside>
+<section class="notes">
+<h2>Before you install</h2>
+<p>On first launch, Lantahur automatically downloads Gemma 4 E4B over mobile data or Wi-Fi. Allow 3.49 GB of data and about 7 GB of free space per phone. You can pause setup in Lab.</p>
+<p>Version 0.5.1 installs separately from the earlier pilots. It cannot reuse their invitations after enrollment, chats or model files. The one-phone check needs no invitation.</p>
+<h2>How the prototype works</h2>
+<ol class="steps">
+<li><div><strong>Encrypted messages.</strong> The Android clients exchange encrypted packets through an invitation-based HTTPS relay. Long-press a message to authenticate and reveal the thread.</div></li>
+<li><div><strong>Local context selection.</strong> The client groups turns into blocks of 20. A new block resets ordinary context. An explicit reply can refer back to a previous block.</div></li>
+<li><div><strong>Alternative dialogue.</strong> Gemma uses selected lines from the generated conversation and cues about the speaker and reply structure. It runs on the phone. An output filter checks each candidate before display.</div></li>
+</ol>
+<h2>What we tested</h2>
+<p>Desktop checks covered 194 encrypted packets and 18,915 context-selection cases. Nine generated turns across Benglish, Hinglish and English passed the automated filter in a separate CPU test. These checks do not establish conversational quality or protection against inspection.</p>
+<p>Android background downloads, biometrics and inference performance on physical phones remain unverified. The relay can observe traffic timing and size. Some display metadata remains outside the encrypted thread.</p>
+<p><a href="https://github.com/AngshulMajumdar/Lantahur-Research/tree/main/results">Inspect test records ↗</a></p>
+<h2 id="verify">Verify the download</h2>
+<p>Compare the file digest and signing certificate with values from an independently trusted copy.</p>
+<div class="label">APK SHA-256</div>
+<code>3f3eed90b684a40889f8af3a9bd17badfa8977bba3fca218b4fb845ea77c22a5</code>
+<div class="label">SIGNING CERTIFICATE SHA-256</div>
+<code>bb8454e05e0527bc2c456fc55342aa0e86de41c74f2e323d494f43558e42700f</code>
+<a class="checksum" href="./SHA256SUMS.txt" download>Download checksum</a>
+</section>
+<footer><span>dev.lantahur.messenger</span><span>24 DEC 2026</span></footer>
+</main>
+</body></html>
