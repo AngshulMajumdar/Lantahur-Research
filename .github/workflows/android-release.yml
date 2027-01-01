@@ -18,12 +18,13 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Read the approved checksums and guide at this commit
         run: |
           set -euo pipefail
-          for file in SHA256SUMS.txt Android-Guide.pdf; do
-            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/docs/downloads/$file?ref=$GITHUB_SHA" > "$file"
-          done
+          cp docs/downloads/{SHA256SUMS.txt,Android-Guide.pdf} .
           test "$(wc -l < SHA256SUMS.txt)" = 3
           for file in Lantahur.apk Lantyr.apk Android-Guide.pdf; do
             awk -v name="$file" '$2 == name && length($1)==64 && NF==2 {n++} END{exit(n!=1)}' SHA256SUMS.txt
