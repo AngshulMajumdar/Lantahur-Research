@@ -1,0 +1,53 @@
+name: Publish signed Android apps
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [docs/downloads/SHA256SUMS.txt]
+permissions:
+  contents: write
+concurrency:
+  group: android-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'AngshulMajumdar/Lantahur-Research' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Read the approved checksums and guide at this commit
+        run: |
+          set -euo pipefail
+          for file in SHA256SUMS.txt Android-Guide.pdf; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/docs/downloads/$file?ref=$GITHUB_SHA" > "$file"
+          done
+          test "$(wc -l < SHA256SUMS.txt)" = 3
+          for file in Lantahur.apk Lantyr.apk Android-Guide.pdf; do
+            awk -v name="$file" '$2 == name && length($1)==64 && NF==2 {n++} END{exit(n!=1)}' SHA256SUMS.txt
+          done
+      - name: Verify both signed downloads before publishing
+        env:
+          SOURCE: https://lantahur-research-download.nativesequoia64.chatgpt.site/downloads
+        run: |
+          set -euo pipefail
+          for file in Lantahur.apk Lantyr.apk; do
+            curl --fail --silent --show-error --location --proto '=https' --retry 3 --max-time 150 -o "$file" "$SOURCE/$file"
+          done
+          sha256sum --strict -c SHA256SUMS.txt
+      - name: Publish a single release and verify the hosted files
+        run: |
+          set -euo pipefail
+          tag="android-${GITHUB_SHA:0:12}"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --latest \
+              --title 'Lantahur & Lantyr for Android' \
+              --notes 'Choose Lantahur for on-device previews or Lantyr for shared cloud previews. Both require Android 12 or later on ARM64. To keep existing chats, use Update and leave the installed app in place. See Android-Guide.pdf for pairing, groups and privacy limitations. Neither app has undergone an independent security audit.' \
+              Lantahur.apk Lantyr.apk Android-Guide.pdf SHA256SUMS.txt
+          fi
+          gh release download "$tag" --dir verify
+          cmp SHA256SUMS.txt verify/SHA256SUMS.txt
+          cd verify
+          sha256sum --strict -c SHA256SUMS.txt

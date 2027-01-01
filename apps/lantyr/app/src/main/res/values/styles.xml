@@ -1,0 +1,8 @@
+<resources>
+    <style name="LantyrTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/lantyr_burgundy</item>
+        <item name="android:colorAccent">@color/lantyr_burgundy</item>
+        <item name="android:windowBackground">@color/lantyr_surface</item>
+        <item name="android:windowSplashScreenBackground">@color/lantyr_surface</item>
+    </style>
+</resources>

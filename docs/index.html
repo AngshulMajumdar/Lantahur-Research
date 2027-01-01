@@ -1,59 +1,39 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta name="description" content="Lantahur is an Android research prototype exploring on-device language models, encrypted messaging and authentication. Download the signed ARM64 pilot and inspect the experiments.">
-<title>Lantahur · Android messaging research</title>
-<link rel="icon" href="./janus.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css">
-</head>
-<body>
-<main>
-<header><img src="./janus.svg" width="48" height="48" alt=""><b>LANTAHUR</b><a href="https://github.com/AngshulMajumdar/Lantahur-Research">View on GitHub ↗</a></header>
-<section class="hero">
-<div class="label">ANDROID RESEARCH PILOT &nbsp; / &nbsp; 0.5.1</div>
-<h1>Lantahur</h1>
-<p>Can a phone generate a coherent alternative conversation while keeping the original messages behind authentication?</p>
-<div class="nav">
-<a class="download" href="https://github.com/AngshulMajumdar/Lantahur-Research/releases/download/v0.5.1/Lantahur-0.5.1-arm64.apk">Download APK <span aria-hidden="true">↓</span></a>
-<a class="pair" href="https://lantahur-mailbox.nativesequoia64.chatgpt.site/">Pair two phones</a>
-<a href="#verify">Verify the download</a>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lantahur &amp; Lantyr — Android downloads</title>
+<meta name="description" content="Download signed Android apps for encrypted chats. Choose on-device previews with Lantahur or shared cloud previews with Lantyr.">
+<link rel="icon" href="./screens/icon.png"><link rel="stylesheet" href="./style.css">
+</head><body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="twins"><path id="face" fill="#fff6e7" d="M220,249 C284,242 341,286 349,347 C355,390 343,416 328,443 C307,486 346,510 349,556 C323,496 299,469 263,470 L244,470 C231,470 224,464 227,449 C230,441 225,438 225,434 C225,431 228,429 229,427 C225,425 221,422 223,416 C225,412 231,402 228,396 C225,390 205,393 204,382 C202,373 230,350 235,336 C239,323 234,307 245,285 C252,269 238,257 220,249 Z"/><use href="#faceRight"/></g><path id="faceRight" fill="#9fd4ff" transform="translate(704 0) scale(-1 1)" d="M220,249 C284,242 341,286 349,347 C355,390 343,416 328,443 C307,486 346,510 349,556 C323,496 299,469 263,470 L244,470 C231,470 224,464 227,449 C230,441 225,438 225,434 C225,431 228,429 229,427 C225,425 221,422 223,416 C225,412 231,402 228,396 C225,390 205,393 204,382 C202,373 230,350 235,336 C239,323 234,307 245,285 C252,269 238,257 220,249 Z"/><symbol id="mark" viewBox="0 0 476 476"><use href="#twins" transform="translate(-114 -152)"/></symbol>
+<symbol id="get" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<header><div class="wrap bar"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Lantahur &amp; Lantyr</a><nav><a href="#guide">Setup guide</a><a href="https://github.com/AngshulMajumdar/Lantahur-Research">GitHub</a></nav></div></header>
+<main class="wrap">
+<section class="intro">
+<p class="kicker">ANDROID &nbsp; / &nbsp; ARM64</p>
+<h1>Choose your messenger</h1>
+<p>Both apps encrypt your chats end to end. Choose where AI generates the previews you see when a chat is locked.</p></section>
+<div class="pair">
+<article class="local"><div class="app"><svg aria-hidden="true"><use href="#mark"/></svg><div><h2>Lantahur</h2><p>On-device previews</p></div></div>
+<p class="blurb">Gemma runs on your phone. Each device generates its own previews, even when offline.</p>
+<p class="cost">First setup downloads 3.49 GB over Wi-Fi or mobile data.</p>
+<a class="button" href="https://lantahur-research-download.nativesequoia64.chatgpt.site/downloads/Lantahur.apk"><svg aria-hidden="true"><use href="#get"/></svg>Download Lantahur<span>44.8 MB</span></a></article>
+<article class="remote"><div class="app"><svg aria-hidden="true"><use href="#mark"/></svg><div><h2>Lantyr</h2><p>Shared cloud previews</p></div></div>
+<p class="blurb">One preview is generated per message and shared across the conversation. Saved previews remain available offline.</p>
+<p class="cost">No model download. New previews need internet access.</p>
+<a class="button" href="https://lantahur-research-download.nativesequoia64.chatgpt.site/downloads/Lantyr.apk"><svg aria-hidden="true"><use href="#get"/></svg>Download Lantyr<span>29.1 MB</span></a></article>
 </div>
-<div class="spec">110.5 MiB &nbsp; · &nbsp; Android 12+ &nbsp; · &nbsp; ARM64</div>
-</section>
-<aside><strong>Use sample conversations only</strong>
-<p>This experimental build supports one contact and 194 messages. Create your own pairing link. No administrator, phone number or email needed. The protocol has not had an independent security audit.</p></aside>
-<section class="notes">
-<h2>Connect two phones</h2>
-<ol class="steps">
-<li><div>On the first phone, <a href="https://lantahur-mailbox.nativesequoia64.chatgpt.site/">create a pairing link</a>. Share it privately or show the QR code to the other person.</div></li>
-<li><div>On the second phone, open the link or scan the QR code with the camera. Tap <strong>Join on this phone</strong> within 15 minutes.</div></li>
-<li><div>Each person taps <strong>Copy my setup code</strong> on their own phone, then opens Lantahur, long-presses a message and unlocks. Paste the code in <strong>HTTPS invitation</strong> and tap <strong>Join</strong>. Keep your setup code private.</div></li>
-<li><div>Keep both chats open and compare the entire verification code together. Confirm only if every group matches.</div></li>
-</ol>
-<h2>Before you install</h2>
-<p>On first launch, Lantahur automatically downloads Gemma 4 E4B over mobile data or Wi-Fi. Allow 3.49 GB of data and about 7 GB of free space per phone. You can pause setup in Lab.</p>
-<p>Version 0.5.1 installs separately from the earlier pilots. It cannot reuse their invitations after enrollment, chats or model files. The one-phone check needs no invitation.</p>
-<h2>How the prototype works</h2>
-<ol class="steps">
-<li><div><strong>Encrypted messages.</strong> The Android clients exchange encrypted packets through an HTTPS relay. Long-press a message to authenticate and reveal the thread.</div></li>
-<li><div><strong>Local context selection.</strong> The client groups turns into blocks of 20. A new block resets ordinary context. An explicit reply can refer back to a previous block.</div></li>
-<li><div><strong>Alternative dialogue.</strong> Gemma uses selected lines from the generated conversation and cues about the speaker and reply structure. It runs on the phone. An output filter checks each candidate before display.</div></li>
-</ol>
-<h2>What we tested</h2>
-<p>Desktop checks covered 194 encrypted packets and 18,915 context-selection cases. Nine generated turns across Benglish, Hinglish and English passed the automated filter in a separate CPU test. These checks do not establish conversational quality or protection against inspection.</p>
-<p>Android background downloads, biometrics and inference performance on physical phones remain unverified. The relay can observe traffic timing and size. Some display metadata remains outside the encrypted thread.</p>
-<p><a href="https://github.com/AngshulMajumdar/Lantahur-Research/tree/main/results">Inspect test records ↗</a></p>
-<h2 id="verify">Verify the download</h2>
-<p>Compare the file digest and signing certificate with values from an independently trusted copy.</p>
-<div class="label">APK SHA-256</div>
-<code>3f3eed90b684a40889f8af3a9bd17badfa8977bba3fca218b4fb845ea77c22a5</code>
-<div class="label">SIGNING CERTIFICATE SHA-256</div>
-<code>bb8454e05e0527bc2c456fc55342aa0e86de41c74f2e323d494f43558e42700f</code>
-<a class="checksum" href="./SHA256SUMS.txt" download>Download checksum</a>
-</section>
-<footer><span>dev.lantahur.messenger</span><span>24 DEC 2026</span></footer>
-</main>
-</body></html>
+<div class="meta"><p>Signed APKs for Android 12 or later. You can install both on one phone.</p><a href="./downloads/SHA256SUMS.txt">SHA-256 checksums</a></div>
+<p class="links"><a href="https://github.com/AngshulMajumdar/Lantahur-Research/releases">Release history</a> · <a href="https://lantahur-research-download.nativesequoia64.chatgpt.site/">Alternate download site</a> · <a href="#help">Help</a></p>
+<section id="guide"><div class="row"><h2>Getting started</h2><a href="./downloads/Android-Guide.pdf">Illustrated guide (PDF) <svg aria-hidden="true"><use href="#get"/></svg></a></div>
+<div class="guide"><ol>
+<li><h3>Install or update</h3><p>Open the APK in Downloads. Check the name, then choose Install or Update. <strong>Keep your existing app installed</strong> to retain chats and any downloaded model.</p></li>
+<li><h3>Connect with a code</h3><p>On both phones, tap <strong>Add contact</strong>, enter a name and unlock when prompted. One person taps <strong>Get a code</strong>. The other enters the eight digits and taps <strong>Connect</strong> within five minutes.</p></li>
+<li><h3>Unlock your conversation</h3><p>Press and hold the chat title and use your phone’s unlock prompt. Tap <strong>Lock</strong> or leave the app to return to generated previews. Messages sent while locked are flagged to the recipient.</p></li>
+</ol><figure><img src="./screens/pairing.png" loading="lazy" alt="Pair with a contact screen showing Get a code, a code entry field and Connect"></figure></div></section>
+<section id="help"><h2>Common questions</h2>
+<details><summary>How do I reconnect after reinstalling?</summary><p>On the phone with the old chat, unlock it and tap <strong>⋮ → Re-pair → Continue</strong>. On the reinstalled phone choose Add contact. Get a code on either phone and enter it on the other. Earlier messages stay on the phone that retained them. The old connection and its queued messages are discarded.</p></details>
+<details><summary>What does the AI service receive?</summary><p>Lantahur runs Gemma locally. Lantyr sends fictional lines, anonymous speaker roles, reply cues and language through its service to Groq. Original chat text and attachments are excluded. Network providers can still see connection metadata. Generated previews can be inaccurate.</p></details>
+<details><summary>How do I set up a group?</summary><p>Tap <strong>Create or join group</strong>. If you create the group, get a separate invitation code for each person. Wait for them to join before generating the next code.</p></details>
+<details><summary>What if Android blocks installation?</summary><p>Check that you have an ARM64 phone running Android 12 or later and that the APK came from this page. If you receive a security warning or a signature mismatch, stop. Keep your current app and its data intact.</p></details>
+</section></main><footer><div class="wrap bar"><p>Neither app has undergone an independent security audit.</p><a href="#top">Back to top ↑</a></div></footer></body></html>

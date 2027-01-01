@@ -17,3 +17,12 @@ local.properties
 .env*
 __pycache__/
 .venv/
+
+*.aab
+*.apks
+*.zip
+.signing/
+*.pfx
+*.idsig
+*.pyc
+.DS_Store

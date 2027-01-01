@@ -1,0 +1,33 @@
+// Invoke after building the app. The APK path must belong to this exact source build.
+// Robolectric runs the release JVM classes and reads resources from the signed APK.
+// This does not run DEX or JNI on an Android device.
+allprojects { p ->
+    if(p.path != ':app') return
+    p.tasks.withType(org.gradle.api.tasks.testing.Test).configureEach { t ->
+        if(t.name != 'testDebugUnitTest') return
+        def apk = new File(System.getenv('TEST_APK')).canonicalFile
+        def output = new File(p.projectDir, 'build/release-fixture')
+        t.inputs.file(apk)
+        t.systemProperty('release.fixture', 'true')
+        t.outputs.upToDateWhen { false }
+        t.doFirst {
+            def config = new File(output,'com/android/tools/test_config.properties')
+            config.parentFile.mkdirs()
+            def releaseManifest = new File(p.projectDir,'build/intermediates/packaged_manifests/release/processReleaseManifestForPackage/AndroidManifest.xml')
+            def assets = new File(p.projectDir,'build/intermediates/assets/release/mergeReleaseAssets')
+            assert releaseManifest.isFile() && assets.isDirectory()
+            config.text = """android_custom_package=dev.lantahur.lab
+android_resource_apk=${apk}
+android_merged_manifest=${releaseManifest}
+android_merged_assets=${assets}
+"""
+            def classes = [new File(p.projectDir,'build/tmp/kotlin-classes/release'),
+                new File(p.projectDir,'build/intermediates/javac/release/compileReleaseJavaWithJavac/classes'),
+                new File(p.projectDir,'build/intermediates/compile_and_runtime_r_class_jar/release/processReleaseResources/R.jar')]
+            assert classes.every { it.exists() }
+            def cp = t.classpath.files.findAll { f -> !['/unit_test_config_directory/', '/runtime_app_classes_jar/debug/', '/compile_app_classes_jar/debug/', '/compile_and_runtime_r_class_jar/debug/', '/compile_r_class_jar/debug/', '/kotlin-classes/debug/', '/javac/debug/'].any { key -> f.path.contains(key) } }
+            t.classpath=p.files([output]+classes+cp)
+            println 'Release JVM classpath with signed APK resources and release manifest'
+        }
+    }
+}

@@ -1,72 +1,35 @@
-# Lantahur
+# Lantahur & Lantyr
 
-**Android research prototype for encrypted messaging and locally generated alternative dialogue**
+Two Android messengers with encrypted chats and AI-generated previews on the locked screen. Choose where previews are generated. Both apps require an ARM64 phone running Android 12 or later.
 
-[Project page and APK](https://angshulmajumdar.github.io/Lantahur-Research/) · [Release 0.5.1](https://github.com/AngshulMajumdar/Lantahur-Research/releases/tag/v0.5.1) · [Test records](results/) · [Build instructions](#build-and-reproduce)
+[Download both apps](https://angshulmajumdar.github.io/Lantahur-Research/) · [Illustrated setup guide](docs/downloads/Android-Guide.pdf) · [Checksums](docs/downloads/SHA256SUMS.txt) · [Release history](https://github.com/AngshulMajumdar/Lantahur-Research/releases)
 
-Lantahur investigates whether a small on-device language model can maintain a coherent alternative conversation as speakers alternate, change topics and reply to earlier messages. The authenticated view displays the original thread. The locked view displays a separate conversation. The prototype uses synthetic test data and has had no independent security audit.
-
-## Try the pilot
-
-Download the signed ARM64 APK from the [project page](https://angshulmajumdar.github.io/Lantahur-Research/). Android 12 or later is required. Allow about 7 GB free. First launch schedules a 3.49 GB Gemma 4 E4B download over mobile data or Wi-Fi. Lab provides progress and a pause button. Model loading and inference run locally.
-
-The release installs separately from earlier debug builds. Long-press a message and authenticate to reach the one-phone check. It needs no invitation. A live conversation requires two distinct, unused invitations from the same relay. The APK does not include public registration or access to a shared inbox. Compare the full identity codes through a trusted channel before accepting a pairing. Use only synthetic conversations.
-
-## Research design
-
-1. **Message transport.** Two Android clients use libsignal with an application-specific pairing procedure and an HTTPS mailbox. A separate restricted sending path lets a locked device send a message. The recipient sees an unverified-sender warning and can decide whether to reply. The warning describes authentication state and cannot identify who held the device.
-2. **Temporal context.** The selector divides the exchange into blocks of 20 turns. Within a block it considers up to 15 earlier positions, retains up to five recent positions and allows up to three additional positions. An explicit reply can cross a block boundary. The selector uses lexical overlap, speaker changes and reply cues.
-3. **Local generation.** The client constructs a prompt from selected alternative lines, turn roles and dialogue cues. Original messages inform selection locally. The model receives generated conversation history. Locked-mode unverified text is isolated from the model context. The pilot supports English, Bengali, Hindi, Benglish and Hinglish.
-4. **Evaluation.** Tests exercise message delivery, replay handling, filter decisions and explicit replies across a reset. The protocol tests and generated-text tests are separate.
-
-| Experiment | Observed result | Scope |
+| App | How previews work | First setup |
 | --- | --- | --- |
-| Encrypted message exchange | 194 packets, two session restorations per peer | Desktop JVM, libsignal |
-| Temporal selection | 18,915 cases and 194 prompt checks | Synthetic input including a distinctive test string |
-| Local inference | Nine of nine turns passed the output filter | Desktop CPU, three language settings, turns 20–22 |
-| Storage and transport | Seven mailbox and 18 relay tests passed | Disposable local services |
-| Download recovery | Interrupted transfer resumed at the saved byte | Simulated Android networking |
+| [Lantahur](apps/lantahur) | Gemma runs on each phone. Previews may differ and work offline once setup finishes. | Download the 3.49 GB model over Wi-Fi or mobile data. |
+| [Lantyr](apps/lantyr) | The service generates a shared preview. Saved previews remain available offline. | No model download. Creating new previews requires internet access. |
 
-The desktop inference record comes from the 0.4 integration run with the same model and temporal selector. The small sample measures filter acceptance only. Coherence over long conversations, false acceptance of sensitive outputs, device memory, physical biometrics, real cellular transfers and battery use remain open questions.
+## Install or update
 
-## Limits and data handling
+Open the signed APK and choose **Update** if Android offers it. Keep the existing installation to retain local messages, keys and downloaded models. If the signature does not match, stop and check the download. Uninstalling erases local data.
 
-The pilot supports one contact and 194 user messages. Model output can be inappropriate or inconsistent. This work makes no guarantee of plausible deniability, anonymity or protection against device inspection. The alternative dialogue and some selection metadata are stored outside the encrypted thread. The relay can observe timing, sizes and enrollment information. Model files come directly from their distribution host. The project website has no role in chat transport.
+1. Choose **Add contact** on each phone. Enter a name and authenticate.
+2. On one phone, select **Get a code**. On the other, enter the eight digits and select **Connect** within five minutes.
+3. Hold the chat title and authenticate to read original messages. Select **Lock** or leave the chat to return to previews.
+4. To reconnect after reinstalling, open the retained chat on the other phone, unlock it and choose **⋮ → Re-pair → Continue**. Pairing again does not restore deleted history.
 
-## Build and reproduce
+For a group, choose **Create or join group**. Issue one invitation code at a time and wait for each member to join.
 
-Use JDK 17, Gradle 9.4.1, Android SDK platform 36 and Build Tools 36.0.0. Set ANDROID_HOME and JAVA_HOME for the installed SDK and JDK. The build produces an unsigned APK. Release signing material is excluded.
+## Privacy and limitations
 
-```bash
-gradle :app:assembleRelease
+Generated previews can be inaccurate. The recipient sees a warning on messages sent while locked. Lantyr sends fictional context, anonymous speaker roles, reply cues and language to its preview service, which uses Groq. Original chat text and attachments are excluded from preview requests. The relay can observe delivery metadata and group membership. Group messaging relies on the server's key directory and has different trust assumptions from one-to-one messaging. Neither app has undergone an independent security audit.
+
+## Development
+
+Open either project under [apps](apps) independently. Each contains the Gradle configuration, app sources, Robolectric tests and signed-package checks for its own build. Use JDK 17 or a compatible newer JDK, Gradle 9.4.1 and Android SDK 36 with Build Tools 36.0.0. From the project directory, run
+
+```sh
+gradle :app:assembleRelease :app:testDebugUnitTest
 ```
 
-For Linux checks, use Python 3.12, OpenSSL, the same JDK and a Gradle distribution with GRADLE_HOME set to its root. Build once first so the libsignal dependency is present. The test harness validates the downloaded JSON jar against its pinned digest.
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python3 -m pip install -r relay/requirements.txt
-mkdir -p build
-export JSON_JAR="$PWD/build/json.jar"
-curl -fL https://repo.maven.apache.org/maven2/org/json/json/20250517/json-20250517.jar -o "$JSON_JAR"
-bash checks/run.sh
-```
-
-The optional CPU experiment requires litert-lm-api 0.21.0 and [the pinned LiteRT model](https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm/blob/b36a48015f01c40eb6f973fc4dd3b7e67d1f734e/gemma-4-E4B-it.litertlm). The probe checks its SHA-256 and reports timings and gate decisions without printing conversation text.
-
-```bash
-python3 -m pip install litert-lm-api==0.21.0
-bash checks/temporal/host.sh /absolute/path/to/gemma-4-E4B-it.litertlm 3 4 0
-```
-
-## Repository guide
-
-- [Android client](app/src/main/java/dev/lantahur/lab/) includes the temporal selector, output checks, thread storage, pairing, sender warnings and resumable downloads.
-- [Checks](checks/) and [network simulations](mobile/) contain synthetic fixtures and test drivers.
-- [Relay](relay/) is a loopback test implementation. The hosted infrastructure and deployment credentials are separate.
-- [Pages](docs/) contains the static download page and [APK checksum](docs/SHA256SUMS.txt).
-
-## Dependencies
-
-Versions are pinned in [the app build file](app/build.gradle.kts). The app uses [libsignal](https://github.com/signalapp/libsignal) (AGPL-3.0), [Tink](https://github.com/tink-crypto/tink-java), [Bouncy Castle](https://www.bouncycastle.org/) and [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM). Model weights are fetched separately. See the upstream repositories for their licenses and notices. Lantahur is an independent research prototype.
+The release output is unsigned. Signing credentials and hosted service secrets stay outside Git. The [maintenance guide](MAINTAINING.md) covers release verification, publication and updates. The [earlier prototype and its experimental relay](https://github.com/AngshulMajumdar/Lantahur-Research/tree/674859071503f1421164001c5419328e7248fb70) remain in Git history.
