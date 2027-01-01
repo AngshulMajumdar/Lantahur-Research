@@ -2,12 +2,12 @@
 
 Two Android messengers with encrypted chats and AI-generated previews on the locked screen. Choose where previews are generated. Both apps require an ARM64 phone running Android 12 or later.
 
-[Download both apps](https://angshulmajumdar.github.io/Lantahur-Research/) · [Illustrated setup guide](docs/downloads/Android-Guide.pdf) · [Checksums](docs/downloads/SHA256SUMS.txt) · [Release history](https://github.com/AngshulMajumdar/Lantahur-Research/releases)
+[Android download page](https://angshulmajumdar.github.io/Lantahur-Research/) · [Illustrated setup guide](https://github.com/AngshulMajumdar/Lantahur-Research/releases/latest/download/Android-Guide.pdf) · [Checksums](https://github.com/AngshulMajumdar/Lantahur-Research/releases/latest/download/SHA256SUMS.txt) · [Release history](https://github.com/AngshulMajumdar/Lantahur-Research/releases)
 
 | App | How previews work | First setup |
 | --- | --- | --- |
-| [Lantahur](apps/lantahur) | Gemma runs on each phone. Previews may differ and work offline once setup finishes. | Download the 3.49 GB model over Wi-Fi or mobile data. |
-| [Lantyr](apps/lantyr) | The service generates a shared preview. Saved previews remain available offline. | No model download. Creating new previews requires internet access. |
+| [Lantahur.apk](https://github.com/AngshulMajumdar/Lantahur-Research/releases/latest/download/Lantahur.apk) | Gemma runs on each phone. Previews may differ and work offline once setup finishes. | Download the 3.49 GB model over Wi-Fi or mobile data. |
+| [Lantyr.apk](https://github.com/AngshulMajumdar/Lantahur-Research/releases/latest/download/Lantyr.apk) | The service generates a shared preview. Saved previews remain available offline. | No model download. Creating new previews requires internet access. |
 
 ## Install or update
 
@@ -26,7 +26,7 @@ Generated previews can be inaccurate. The recipient sees a warning on messages s
 
 ## Development
 
-Open either project under [apps](apps) independently. Each contains the Gradle configuration, app sources, Robolectric tests and signed-package checks for its own build. Use JDK 17 or a compatible newer JDK, Gradle 9.4.1 and Android SDK 36 with Build Tools 36.0.0. From the project directory, run
+Open [Lantahur](apps/lantahur) or [Lantyr](apps/lantyr) as an independent Android project. Each contains the Gradle configuration, app sources, Robolectric tests and signed-package checks for its own build. Use JDK 17 or a compatible newer JDK, Gradle 9.4.1 and Android SDK 36 with Build Tools 36.0.0. From the project directory, run
 
 ```sh
 gradle :app:assembleRelease :app:testDebugUnitTest
